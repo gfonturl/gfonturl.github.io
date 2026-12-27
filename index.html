@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate your own Googleapis fonts and push it to your CSS!</title>
+    <link rel="icon" href="./favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            scrollbar-width: none;
+        }
+
+        input {
+            font-weight: 600;
+            border: none;
+            outline: none;
+            color: white;
+            background-color: #222;
+        }
+
+        input:not([id="shower"], [id="html-inst-content"], [id="css-inst-content"]) {
+            border-radius: 15px;
+            padding: 10px;
+            transition: 0.5s;
+            width: 250px;
+        }
+
+        input:not([id="shower"], [id="html-inst-content"], [id="css-inst-content"]):focus {
+            filter: drop-shadow(0 0 5px red);
+        }
+
+        div {
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 15px;
+            margin: 10px;
+            border-radius: 15px;
+            border: none;
+            outline: none;
+            font-weight: 900;
+            cursor: pointer;
+            background-color: #222;
+            color: white;
+            filter: drop-shadow(0 0 1px white);
+            transition: 0.5s;
+        }
+
+        #getlink:hover {
+            filter: drop-shadow(0 0 18px white);
+            background-color: #111;
+        }
+
+        #title {
+            filter: drop-shadow(0 0 15px white);
+            margin: 50px;
+            max-width: 500px;
+            text-align: center;
+        }
+        span {
+            text-align: center;
+            max-width: 1000px;
+        }
+        .result-shower {
+            width: 1000px;
+            display: flex;
+            padding: 5px 0px 5px 0px;
+            background-color: #222;
+            border-radius: 50px;
+            filter: drop-shadow(0 0 15px white);
+            transition: 1s;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .result-shower input {
+            background: transparent;
+            text-align: center;
+            flex: 1;
+            font-size: 18px;
+            padding: 30px;
+        }
+
+        .result-shower button {
+            border-radius: 50px;
+        }
+
+        .result-shower button:hover {
+            filter: drop-shadow(0 0 5px red);
+            background-color: #000;
+        }
+        select {
+            border-radius: 15px;
+            border: none;
+            outline: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+        select::picker(select) {
+            border: none;
+            outline: none;
+        }
+        
+        code {
+            background-color: #333;
+            font-size: 15px;
+            padding: 2px;
+            border-radius: 3px;
+            border: 1px solid white;
+        }
+    </style>
+</head>
+
+<body
+    style="font-weight: 900; display: flex; align-items: center; justify-content: center; flex-direction: column; min-height: 100dvh; padding: 0 0 50px 0;background-color: #000; color: white;">
+    <h1 id="title">Grab the links to your favorite standard fonts from Google APIs and embed them into your CSS!</h1>
+    <script src="https://cdn.jsdelivr.net/npm/selection-area-creator@1.0.0"></script>
+    <script>
+        function wait(ms) { return new Promise((resolve) => { setTimeout(resolve, ms) }) };
+        function CreateInst(href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap", name = "JetBrains Mono", wght = "400") {
+            const inst1 = document.getElementById('inst') ?? (() => { const el = document.createElement('span'); el.id = 'inst'; el.innerText = 'To import it to a HTML project, insert this line into <head>...</head> tab:'; document.body.appendChild(el); return el })();
+            const HTMLCode = `<link rel="stylesheet" href="${href}">`;
+            const div1 = document.getElementById('html-inst') ?? (() => { const el = document.createElement('div'); el.id = 'html-inst'; el.className = 'result-shower'; document.body.appendChild(el); el.getBoundingClientRect(); el.style.opacity = 1; return el; })();
+            const content1 = document.getElementById('html-inst-content') ?? (() => { const el = document.createElement('input'); el.id = 'html-inst-content'; div1.appendChild(el); return el })(); content1.value = HTMLCode; content1.addEventListener('input', () => { content1.value = HTMLCode })
+            const copyBtn1 = document.getElementById('html-copy-btn') ?? (() => { const el = document.createElement('button'); el.id = 'html-copy-btn'; div1.appendChild(el); el.innerText = 'Copy code'; return el; })(); copyBtn1.addEventListener('click', async () => { await navigator.clipboard.writeText(HTMLCode) });
+
+            document.body.appendChild(document.createElement('br'));
+
+            const inst2 = document.getElementById('inst2') ?? (() => { const el = document.createElement('span'); el.id = 'inst2'; el.innerText = 'To use it in a CSS element styles, insert this line into the element:'; document.body.appendChild(el); return el })();
+            const CSSCode = `font-family: ${name};`;
+            const div2 = document.getElementById('css-inst') ?? (() => { const el = document.createElement('div'); el.id = 'css-inst'; el.className = 'result-shower'; document.body.appendChild(el); el.getBoundingClientRect(); el.style.opacity = 1; return el; })();
+            const content2 = document.getElementById('css-inst-content') ?? (() => { const el = document.createElement('input'); el.id = 'css-inst-content'; div2.appendChild(el); return el })(); content2.value = CSSCode; content2.addEventListener('input', () => { content2.value = CSSCode })
+            const copyBtn2 = document.getElementById('css-copy-btn') ?? (() => { const el = document.createElement('button'); el.id = 'css-copy-btn'; div2.appendChild(el); el.innerText = 'Copy code'; return el; })(); copyBtn2.addEventListener('click', async () => { await navigator.clipboard.writeText(CSSCode) });
+
+            document.body.appendChild(document.createElement('br'));
+            const notes = document.getElementById('littlenotes') ?? (() => { const el = document.createElement('span'); el.id = 'littlenotes'; el.innerHTML = "Note: If you wish to set the font weight after specifying the <code>font-family</code>, you can use the <code>font-weight: {wght};</code> property in CSS (where <code>{wght}</code> is the weight value), provided that this value is included in the list of weights you defined in the previous step. Example: <code>font-weight: 500;</code>"; document.body.appendChild(el); return el; })();
+        };
+    </script>
+    <div><span>Font name: </span><input id="name" placeholder="Name..." value="JetBrains Mono"><br></div>
+    <div><span>Font weight (split by a semicolon): </span><input id="wght" placeholder="Weights..."
+            value="400;500;600;700" oninput="this.value = this.value.replace(/[^\d;.]/g, '')"></div>
+    <button id="getlink" onclick="       
+        const showerContainer = document.getElementById('result');
+        const shower = document.getElementById('shower') ?? (() => { const el = document.createElement('input'); el.id = 'shower'; showerContainer.appendChild(el); el.addEventListener('input', () => { shower.value = href }); return el; })();
+        const oName = document.getElementById('name').value;
+        const name = oName.replaceAll(' ', '+');
+        const wght = document.getElementById('wght').value;
+        const href = `https://fonts.googleapis.com/css2?family=${name}:wght@${wght}&display=swap`;
+        shower.value = href;
+        showerContainer.style.opacity = 1;
+        const gotoBtn = document.getElementById('gotoBtn') ?? (() => { const el = document.createElement('button'); el.id = 'gotoBtn'; el.innerText = 'View source page'; showerContainer.appendChild(el); el.addEventListener('click', ()=>{ window.open(href) }); return el; })();
+        const copyBtn = document.getElementById('copyBtn') ?? (() => { const el = document.createElement('button'); el.id = 'copyBtn'; el.innerText = 'Copy the URL'; showerContainer.appendChild(el); el.addEventListener('click', async () => { await navigator.clipboard.writeText(href) }); return el; })();
+        (async () => {
+            if (!document.getElementById('inst')) {
+                await wait(300);
+            };
+            CreateInst(href, oName, wght.split(';'));
+        })()
+        ">Get font!</button>
+    <div id="result" class="result-shower"></div>
+    <br><br>
+</body>
+
+</html>
