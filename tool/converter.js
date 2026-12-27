@@ -4,6 +4,6 @@ function toGFontURL(name, wghts) { return `https://fonts.googleapis.com/css2?fam
  * importGFontURL(font-name, font-weight): Auto give you a tag <link rel="stylesheet" href="..."> to document head, but you need a font name, and also with a font weight.
  * applyFontForElement(HTMLElement, font-name, font-weight?): Auto apply the font-name and font-weight to an element, HTMLElement must be a VALID HTML ELEMENT, you can skip the font weight because it can auto apply the default weight for font 500.
 
-TO GET THIS TOOL AS SCRIPT TO YOUR HTML, USE:
-<script src="https://raw.githubusercontent.com/gfonturl/gfonturl.github.io/main/tool/converter.js"></script>
+TO GET THIS TOOL AS SCRIPT TO YOUR HTML, ADD THIS LINE TO ANYWHERE IN THE DOCUMENT BODY:
+<script src="https://raw.githubusercontent.com/gfonturl/gfonturl.github.io/refs/heads/main/tool/converter.js"></script>
  */
